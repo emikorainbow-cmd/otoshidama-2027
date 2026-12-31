@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>宛名入りリンクを作る｜ひつじ年のお年賀ゲーム</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Hiragino Maru Gothic ProN","Meiryo",sans-serif;background:#fff7e8;color:#3a2a1a}
+  main{max-width:480px;margin:0 auto;padding:20px 16px 40px}
+  h1{font-size:22px;color:#b71c3c;margin:8px 0 4px}
+  p{line-height:1.7;font-size:15px}
+  label{display:block;font-weight:bold;margin:16px 0 6px}
+  input{width:100%;font-size:18px;padding:10px 12px;border:2px solid #e0a030;border-radius:10px;background:#fff}
+  .out{margin-top:18px;background:#fff;border:2px dashed #e0a030;border-radius:12px;padding:12px;word-break:break-all;font-size:14px;min-height:3em}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  button,a.btn{font-size:16px;font-weight:bold;border:none;border-radius:99px;padding:12px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+  .copy{background:#d7263d;color:#fff}
+  .open{background:#ffd54a;color:#6a3300}
+  .line{background:#06c755;color:#fff}
+  .note{font-size:13px;color:#7a5c45}
+  #done{color:#1f7a3a;font-weight:bold;min-height:1.4em;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+  <h1>宛名入りリンクを作る</h1>
+  <p>名前を入れると、「○○さんへ」と出る年賀状のリンクができます。送る人ごとに作ってください。</p>
+
+  <label for="to">送る相手の名前</label>
+  <input id="to" type="text" maxlength="20" placeholder="例：ゆうちゃん、田中さん">
+  <p class="note">「さん」「ちゃん」「くん」「様」で終わる名前はそのまま、それ以外は自動で「さんへ」がつきます。</p>
+
+  <label for="from">送る人（あなた）の名前　※なくても大丈夫です</label>
+  <input id="from" type="text" maxlength="20" placeholder="例：おばあちゃん">
+
+  <div class="out" id="out"></div>
+  <div class="btns">
+    <button class="copy" id="copy" type="button">リンクをコピー</button>
+    <a class="btn open" id="open" href="./" target="_blank" rel="noopener">開いてたしかめる</a>
+    <a class="btn line" id="line" href="#" target="_blank" rel="noopener">LINEで送る</a>
+  </div>
+  <p id="done"></p>
+  <p class="note">「LINEで送る」を押すと、LINEで送る相手を選ぶ画面が開きます。送るボタンを押すまで、だれにも届きません。</p>
+</main>
+<script>
+(function(){
+  "use strict";
+  var base = location.href.replace(/[?#].*$/, "").replace(/make(\.html)?$/, "");
+  var toEl = document.getElementById("to"), fromEl = document.getElementById("from");
+  var out = document.getElementById("out");
+  function build(){
+    var url = base, q = [];
+    var t = toEl.value.trim(), f = fromEl.value.trim();
+    if(t) q.push("to=" + encodeURIComponent(t));
+    if(f) q.push("from=" + encodeURIComponent(f));
+    if(q.length) url += "?" + q.join("&");
+    return url;
+  }
+  function update(){
+    var url = build();
+    out.textContent = url;
+    document.getElementById("open").href = url;
+    var text = "あけましておめでとう！ひつじ年のお年賀に、羊のゲームを2つお届けします。\n" + url;
+    document.getElementById("line").href = "https://line.me/R/share?text=" + encodeURIComponent(text);
+    document.getElementById("done").textContent = "";
+  }
+  toEl.addEventListener("input", update); fromEl.addEventListener("input", update);
+  document.getElementById("copy").addEventListener("click", function(){
+    var url = build(), done = document.getElementById("done");
+    function ok(){ done.textContent = "コピーしました。LINEなどに貼りつけて送れます。"; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(ok, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea"); ta.value = url; document.body.appendChild(ta);
+      ta.select(); try{ document.execCommand("copy"); ok(); }catch(e){ done.textContent = "上のリンクを長押ししてコピーしてください。"; }
+      document.body.removeChild(ta);
+    }
+  });
+  update();
+})();
+</script>
+</body>
+</html>

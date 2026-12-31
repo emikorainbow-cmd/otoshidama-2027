@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>あけましておめでとう 2027｜ひつじ年のお年賀ゲーム</title>
+<meta name="description" content="ひつじ年のお年賀に、羊のゲームを2つお届けします。ひつじの牧場パズルと、もこもこ羊ダッシュ。2つとも遊ぶと、ひつじのおみくじが引けます。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ひつじ年のお年賀ゲーム">
+<meta property="og:title" content="あけましておめでとう！ひつじ年のお年賀ゲーム 2027">
+<meta property="og:description" content="羊のゲームを2つお届けします。2つとも遊ぶと、ひつじのおみくじが引けますよ。">
+<meta property="og:url" content="https://emikorainbow-cmd.github.io/otoshidama-2027/">
+<meta property="og:image" content="https://emikorainbow-cmd.github.io/otoshidama-2027/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="初日の出と花火と梅の花の中で、もこもこの羊2匹が跳ねる「あけましておめでとう 2027 ひつじ年」の年賀状の絵">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://emikorainbow-cmd.github.io/otoshidama-2027/ogp.jpg">
+<meta name="theme-color" content="#1b2a5c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#ffd54a; --gold2:#f2a900; --red:#d7263d; --ink:#3a2a1a; --cream:#fffaf0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Meiryo",sans-serif;
+    color:var(--ink); background:#1b2a5c; overflow-x:hidden;
+    -webkit-tap-highlight-color:transparent;
+  }
+  /* ===== 空と初日の出 ===== */
+  #sky{position:fixed;inset:0;z-index:0;overflow:hidden;
+    background:linear-gradient(#0d1640 0%,#1b2a5c 55%,#3a3f7a 100%);}
+  #sky .dawn{position:absolute;inset:0;opacity:0;transition:opacity 4.5s ease;
+    background:linear-gradient(#5b7fd6 0%,#f7a8a0 48%,#ffd08a 70%,#ffe9b8 100%);}
+  #sky .day{position:absolute;inset:0;opacity:0;transition:opacity 6s ease 3s;
+    background:linear-gradient(#7ec8f2 0%,#bfe6ff 50%,#fff1cf 100%);}
+  body.risen #sky .dawn{opacity:1}
+  body.risen #sky .day{opacity:.55}
+  .stars{position:absolute;inset:0;transition:opacity 4s}
+  body.risen .stars{opacity:0}
+  .stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.8;
+    animation:twinkle 2.4s infinite alternate}
+  @keyframes twinkle{to{opacity:.15}}
+  #sun{position:absolute;left:50%;bottom:-40vmin;width:46vmin;height:46vmin;max-width:340px;max-height:340px;
+    transform:translateX(-50%);border-radius:50%;
+    background:radial-gradient(circle,#fff7d1 0%,#ffd54a 40%,#ff9f2e 70%,rgba(255,120,40,0) 72%);
+    box-shadow:0 0 120px 40px rgba(255,190,80,.55);
+    transition:bottom 4.5s cubic-bezier(.2,.7,.2,1);}
+  body.risen #sun{bottom:16vh}
+  .rays{position:absolute;left:50%;bottom:16vh;width:160vmax;height:160vmax;margin-left:-80vmax;margin-bottom:-80vmax;
+    opacity:0;transition:opacity 3s 2.5s;
+    background:repeating-conic-gradient(rgba(255,230,150,.22) 0 6deg,rgba(255,230,150,0) 6deg 18deg);
+    animation:spin 60s linear infinite;border-radius:50%}
+  body.risen .rays{opacity:1}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:30vh}
+  .cloud{position:absolute;height:34px;background:#fff;border-radius:40px;opacity:.85;
+    animation:drift linear infinite}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+  .cloud::before{width:44px;height:44px;left:18px;top:-22px}
+  .cloud::after{width:30px;height:30px;left:52px;top:-14px}
+  @keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(110vw)}}
+
+  #fx{position:fixed;inset:0;z-index:2;pointer-events:none}
+
+  /* ===== 年賀状カード ===== */
+  main{position:relative;z-index:3;max-width:520px;margin:0 auto;
+    padding:calc(18px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom))}
+  .card{background:var(--cream);border-radius:22px;padding:22px 18px 24px;text-align:center;
+    border:6px solid #fff; outline:3px solid var(--red); outline-offset:-12px;
+    box-shadow:0 14px 40px rgba(0,0,0,.35);position:relative;overflow:hidden;
+    opacity:0;transform:translateY(24px) scale(.97);transition:all 1.1s cubic-bezier(.2,.8,.2,1) 2.2s}
+  body.risen .card{opacity:1;transform:none}
+  .card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background:
+      radial-gradient(circle at 0 0,#ffe0e6 0 60px,transparent 61px),
+      radial-gradient(circle at 100% 0,#ffe0e6 0 60px,transparent 61px);}
+  .to{font-size:20px;font-weight:800;color:var(--red);min-height:1.2em;margin-top:6px;position:relative;
+    word-break:break-all}
+  .tobira{position:relative;margin:6px -8px 0;border-radius:14px;overflow:hidden;
+    box-shadow:0 6px 18px rgba(120,60,20,.28);border:3px solid #fff;
+    opacity:0;transform:scale(1.08);filter:blur(6px) brightness(1.4);
+    transition:opacity 1.2s ease 2.4s,transform 1.6s cubic-bezier(.2,.8,.2,1) 2.4s,filter 1.6s ease 2.4s}
+  body.risen .tobira{opacity:1;transform:none;filter:none}
+  .tobira img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+  .tobira::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;
+    background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 100%);
+    transform:skewX(-18deg);animation:shine 5s ease-in-out 4.2s infinite}
+  @keyframes shine{0%{left:-60%}35%,100%{left:130%}}
+  .zoom{position:absolute;right:8px;bottom:8px;font:inherit;font-size:12px;font-weight:800;border:none;
+    border-radius:99px;padding:5px 10px;background:rgba(255,255,255,.88);color:#8a2a12;cursor:pointer}
+  #big{position:fixed;inset:0;z-index:25;display:none;place-items:center;background:rgba(10,10,30,.85);padding:10px}
+  #big.show{display:grid}
+  #big img{max-width:100%;max-height:100%;border-radius:10px}
+  .msg{font-size:15.5px;line-height:1.85;margin:14px 4px 6px;position:relative}
+  .from{font-weight:800;color:#7a4b1d;margin-top:4px;min-height:1em}
+
+  /* ===== ゲームのボタン ===== */
+  .games{display:grid;gap:14px;margin-top:18px;position:relative}
+  .gbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;
+    border:none;border-radius:18px;padding:12px;font:inherit;color:#fff;position:relative;
+    box-shadow:0 6px 0 rgba(0,0,0,.25),0 10px 22px rgba(0,0,0,.2);transition:transform .1s}
+  .gbtn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+  .gbtn.puzzle{background:linear-gradient(135deg,#3fa34d,#1f7a3a)}
+  .gbtn.dash{background:linear-gradient(135deg,#f06292,#c2185b)}
+  .thumb{flex:0 0 92px;height:92px;border-radius:14px;overflow:hidden;background:#fff;
+    border:3px solid rgba(255,255,255,.9);display:grid;place-items:center}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .thumb svg{width:80%;height:80%}
+  .gtxt b{display:block;font-size:20px;font-weight:800;line-height:1.25;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+  .gtxt small{display:block;font-size:13px;line-height:1.5;opacity:.95;margin-top:4px}
+  .gtxt .go{display:inline-block;margin-top:6px;background:var(--gold);color:#6a3300;font-weight:800;
+    font-size:14px;padding:4px 12px;border-radius:99px}
+  .stamp{position:absolute;right:-6px;top:-10px;width:62px;height:62px;border-radius:50%;
+    border:3px solid var(--red);color:var(--red);background:rgba(255,255,255,.92);font-weight:800;
+    font-size:13px;line-height:1.1;display:grid;place-items:center;transform:rotate(-14deg) scale(0);
+    transition:transform .4s cubic-bezier(.2,1.8,.4,1)}
+  .gbtn.played .stamp{transform:rotate(-14deg) scale(1)}
+
+  /* ===== お年玉とおみくじ ===== */
+  .bonus{margin-top:24px;padding:16px 12px 18px;border-radius:18px;position:relative;
+    background:linear-gradient(#fff3d6,#ffe1a8);border:3px dashed #e0a030}
+  .bonus h2{font-size:18px;font-weight:800;color:#a3471a}
+  .bonus p{font-size:14px;line-height:1.7;margin-top:6px}
+  .marks{display:flex;justify-content:center;gap:18px;margin-top:10px}
+  .mark{width:58px;height:58px;border-radius:50%;border:3px dashed #c9a46a;display:grid;place-items:center;
+    font-size:12px;font-weight:800;color:#b08a50;background:#fffaf0;line-height:1.15}
+  .mark.on{border:3px solid var(--red);color:#fff;background:var(--red)}
+  .pochi{display:none;margin:14px auto 0;border:none;background:none;cursor:pointer;
+    animation:wiggle 1.2s ease-in-out infinite}
+  .pochi svg{width:150px;height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+  .pochi span{display:block;font-weight:800;color:var(--red);font-size:16px;margin-top:4px}
+  .ready .pochi{display:block}
+  @keyframes wiggle{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) scale(1.04)}}
+
+  #kuji{position:fixed;inset:0;z-index:20;display:none;place-items:center;
+    background:rgba(20,10,40,.6);padding:20px}
+  #kuji.show{display:grid}
+  .kbox{width:100%;max-width:360px;background:#fffdf5;border-radius:20px;padding:22px 18px 18px;text-align:center;
+    border:5px solid var(--gold2);box-shadow:0 0 0 6px #fff,0 20px 50px rgba(0,0,0,.4);position:relative;
+    animation:zoomin .5s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes zoomin{from{transform:scale(.4);opacity:0}}
+  .klabel{font-size:14px;font-weight:800;color:#a3471a}
+  .rank{font-family:"Kaisei Decol",serif;font-size:72px;line-height:1.1;margin:6px 0;color:var(--gold);
+    -webkit-text-stroke:3px #8a2a12;paint-order:stroke fill;text-shadow:0 4px 0 #8a2a12;
+    animation:burst 1s ease-out}
+  @keyframes burst{0%{transform:scale(.2);filter:brightness(3)}60%{transform:scale(1.25);filter:brightness(1.8)}
+    100%{transform:scale(1)}}
+  .kmsg{font-size:16px;font-weight:800;line-height:1.6;color:#5a2d0c}
+  .klist{list-style:none;margin:12px 0 4px;text-align:left;font-size:14px;line-height:1.7;
+    background:#fff3d6;border-radius:12px;padding:10px 14px}
+  .klist li b{color:#a3471a}
+  .kbtns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .kbtns button{font:inherit;font-weight:800;border:none;border-radius:99px;padding:10px 16px;cursor:pointer;font-size:15px}
+  .kbtns .again{background:var(--red);color:#fff}
+  .kbtns .close{background:#eee;color:#555}
+
+  /* ===== ゲームを開く画面 ===== */
+  #player{position:fixed;inset:0;z-index:30;background:#000;display:none;flex-direction:column}
+  #player.show{display:flex}
+  .pbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 8px;
+    padding-top:calc(6px + env(safe-area-inset-top));background:linear-gradient(#b71c3c,#8e1430)}
+  .back{font:inherit;font-weight:800;font-size:15px;border:none;border-radius:99px;padding:8px 14px;
+    background:var(--gold);color:#6a3300;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+  .pbar .ptitle{color:#fff;font-weight:800;font-size:14px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pbar a{color:#ffe7a0;font-size:12px;white-space:nowrap}
+  #frame{flex:1 1 auto;width:100%;border:0;background:#000}
+
+  footer{position:relative;text-align:center;color:#fff;font-size:12px;margin-top:16px;opacity:.85;
+    text-shadow:0 1px 2px rgba(0,0,0,.5)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @media (prefers-reduced-motion:reduce){
+    .pochi,.rays,.cloud,.tobira::after{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- 空・初日の出・山 -->
+<div id="sky" aria-hidden="true">
+  <div class="stars" id="stars"></div>
+  <div class="dawn"></div>
+  <div class="day"></div>
+  <div class="rays"></div>
+  <div id="sun"></div>
+  <div class="cloud" style="top:14vh;width:90px;animation-duration:48s;animation-delay:-10s"></div>
+  <div class="cloud" style="top:28vh;width:70px;animation-duration:62s;animation-delay:-35s"></div>
+  <svg id="hills" viewBox="0 0 400 120" preserveAspectRatio="none">
+    <path d="M0 80 Q60 40 120 70 T240 60 T400 70 V120 H0Z" fill="#3c5a8a"/>
+    <path d="M0 95 Q80 60 170 88 Q260 112 330 82 Q370 66 400 80 V120 H0Z" fill="#2e7d5b"/>
+    <path d="M0 108 Q100 86 200 104 T400 100 V120 H0Z" fill="#256b4c"/>
+  </svg>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<template id="puzzle-icon">
+  <svg viewBox="0 0 80 80" aria-hidden="true">
+    <rect x="4" y="4" width="34" height="34" rx="8" fill="#ff8fa3"/><rect x="42" y="4" width="34" height="34" rx="8" fill="#7ec8f2"/>
+    <rect x="4" y="42" width="34" height="34" rx="8" fill="#ffd54a"/><rect x="42" y="42" width="34" height="34" rx="8" fill="#9be38f"/>
+    <g fill="#fff"><circle cx="21" cy="21" r="10"/><circle cx="59" cy="21" r="10"/><circle cx="21" cy="59" r="10"/><circle cx="59" cy="59" r="10"/></g>
+  </svg>
+</template>
+<template id="dash-icon">
+  <svg viewBox="0 0 80 80" aria-hidden="true">
+    <circle cx="40" cy="44" r="30" fill="#ffd08a"/><circle cx="40" cy="44" r="16" fill="#ff9f2e"/>
+    <g fill="#fff"><circle cx="28" cy="58" r="9"/><circle cx="38" cy="54" r="10"/><circle cx="48" cy="58" r="9"/></g>
+    <ellipse cx="54" cy="52" rx="6" ry="7" fill="#8a6a50"/>
+  </svg>
+</template>
+
+<main>
+  <section class="card" aria-label="年賀状">
+    <p class="to" id="to"></p>
+    <h1 class="sr">あけましておめでとう 2027 ひつじ年</h1>
+    <div class="tobira">
+      <img src="tobira.jpg" width="1600" height="900"
+           alt="初日の出と花火と梅の花の中で、もこもこの羊2匹が跳ねる年賀状の絵。あけましておめでとう、2027 ひつじ年、羊のゲームを2つお届けします、と書いてあります">
+      <button class="zoom" id="zoom" type="button">🔍 大きく見る</button>
+    </div>
+
+    <p class="msg">
+      今年もどうぞよろしくお願いします。<br>
+      どちらのゲームから遊んでも大丈夫。<br>2つとも遊ぶと、<b>お年玉</b>がもらえますよ。
+    </p>
+    <p class="from" id="from"></p>
+
+    <div class="games">
+      <button class="gbtn puzzle" id="btn-puzzle" type="button">
+        <span class="thumb">
+          <img src="https://emikorainbow-cmd.github.io/hitsuji-game-2027/ogp.jpg" alt="" loading="lazy"
+               onerror="this.replaceWith(document.getElementById('puzzle-icon').content.cloneNode(true))">
+        </span>
+        <span class="gtxt">
+          <b>ひつじの<br>牧場パズル</b>
+          <small>同じ色のひつじを4匹つなげて、小屋へ帰そう</small>
+          <span class="go">▶ あそぶ</span>
+        </span>
+        <span class="stamp">あそんだ!</span>
+      </button>
+      <button class="gbtn dash" id="btn-dash" type="button">
+        <span class="thumb">
+          <img src="https://emikorainbow-cmd.github.io/mokomoko-hitsuji-dash/ogp.png" alt="" loading="lazy"
+               onerror="this.replaceWith(document.getElementById('dash-icon').content.cloneNode(true))">
+        </span>
+        <span class="gtxt">
+          <b>もこもこ<br>羊ダッシュ</b>
+          <small>参道を走って、鈴とみかんを集めて初日の出へ</small>
+          <span class="go">▶ あそぶ</span>
+        </span>
+        <span class="stamp">あそんだ!</span>
+      </button>
+    </div>
+
+    <div class="bonus" id="bonus">
+      <h2>🧧 お年玉のおまけ</h2>
+      <p id="bonus-text">2つのゲームを遊ぶと、<br>ひつじのおみくじが引けるよ。</p>
+      <div class="marks">
+        <div class="mark" id="mark-puzzle">パズル</div>
+        <div class="mark" id="mark-dash">ダッシュ</div>
+      </div>
+      <button class="pochi" id="pochi" type="button" aria-label="お年玉袋をあけて、おみくじを引く">
+        <svg viewBox="0 0 120 160">
+          <rect x="10" y="10" width="100" height="140" rx="10" fill="#e33a5a"/>
+          <path d="M10 46 L60 74 L110 46 V20 Q110 10 100 10 H20 Q10 10 10 20Z" fill="#c4213f"/>
+          <rect x="10" y="100" width="100" height="10" fill="#ffd54a"/>
+          <circle cx="60" cy="74" r="14" fill="#ffd54a" stroke="#b07a00" stroke-width="2"/>
+          <text x="60" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#8a2a12">未</text>
+          <g fill="#fff">
+            <circle cx="46" cy="126" r="7"/><circle cx="56" cy="122" r="8"/><circle cx="66" cy="122" r="8"/>
+            <circle cx="76" cy="126" r="7"/><circle cx="61" cy="130" r="8"/>
+          </g>
+          <ellipse cx="80" cy="122" rx="6" ry="7" fill="#8a6a50"/>
+          <text x="60" y="148" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">おとしだま</text>
+        </svg>
+        <span>タップしてあけてね</span>
+      </button>
+    </div>
+  </section>
+  <footer>ことしも よい一年になりますように</footer>
+</main>
+
+<div id="big" role="dialog" aria-modal="true" aria-label="年賀状の絵">
+  <img src="tobira.jpg" alt="">
+</div>
+
+<!-- おみくじ -->
+<div id="kuji" role="dialog" aria-modal="true" aria-labelledby="krank">
+  <div class="kbox">
+    <p class="klabel">ひつじのおみくじ 2027</p>
+    <p class="rank" id="krank">大吉</p>
+    <p class="kmsg" id="kmsg"></p>
+    <ul class="klist">
+      <li><b>ことしの運勢：</b><span id="kfortune"></span></li>
+      <li><b>ラッキーアイテム：</b><span id="kitem"></span></li>
+      <li><b>ラッキーカラー：</b><span id="kcolor"></span></li>
+      <li><b>ひつじからひとこと：</b><span id="kword"></span></li>
+    </ul>
+    <div class="kbtns">
+      <button class="again" id="kagain" type="button">もういちど ひく</button>
+      <button class="close" id="kclose" type="button">とじる</button>
+    </div>
+  </div>
+</div>
+
+<!-- ゲームを遊ぶ画面 -->
+<div id="player" role="dialog" aria-modal="true" aria-label="ゲーム">
+  <div class="pbar">
+    <button class="back" id="back" type="button">← 年賀状にもどる</button>
+    <span class="ptitle" id="ptitle"></span>
+    <a id="popen" href="#" target="_blank" rel="noopener">べつの画面で開く</a>
+  </div>
+  <iframe id="frame" title="ゲーム" allow="autoplay; fullscreen; accelerometer; gyroscope"></iframe>
+</div>
+
+
+<script>
+(function(){
+  "use strict";
+  // ===== 2つのゲームの場所 =====
+  var GAMES = {
+    puzzle: { title: "ひつじの牧場パズル", url: "https://emikorainbow-cmd.github.io/hitsuji-game-2027/" },
+    dash:   { title: "もこもこ羊ダッシュ！", url: "https://emikorainbow-cmd.github.io/mokomoko-hitsuji-dash/" }
+  };
+  var STORE = "otoshidama2027";
+
+  // ===== 記録（この端末の中だけに残します） =====
+  function load(){ try{ return JSON.parse(localStorage.getItem(STORE)) || {}; }catch(e){ return {}; } }
+  function save(d){ try{ localStorage.setItem(STORE, JSON.stringify(d)); }catch(e){} }
+  var data = load();
+
+  // ===== 宛名（?to=名前）と差出人（?from=名前） =====
+  function cleanName(s){
+    if(!s) return "";
+    s = String(s).replace(/[\u0000-\u001f\u007f<>]/g, "").replace(/\s+/g, " ").trim();
+    return Array.from(s).slice(0, 20).join("");
+  }
+  var params = new URLSearchParams(location.search);
+  var to = cleanName(params.get("to"));
+  var from = cleanName(params.get("from"));
+  if(to){
+    var honor = /(さん|さま|様|ちゃん|くん|君|先生|殿|へ)$/.test(to);
+    document.getElementById("to").textContent = honor ? (/へ$/.test(to) ? to : to + "へ") : to + "さんへ";
+    document.title = (honor ? to : to + "さん") + "へ｜あけましておめでとう 2027";
+  }
+  if(from){ document.getElementById("from").textContent = from + "より"; }
+
+  // ===== 星 =====
+  var stars = document.getElementById("stars");
+  for(var i=0;i<60;i++){
+    var st = document.createElement("i");
+    st.style.left = (Math.random()*100)+"%"; st.style.top = (Math.random()*60)+"%";
+    st.style.animationDelay = (Math.random()*2.4)+"s";
+    stars.appendChild(st);
+  }
+  // 扉絵を大きく見る
+  var big = document.getElementById("big");
+  document.getElementById("zoom").addEventListener("click", function(){ big.classList.add("show"); });
+  big.addEventListener("click", function(){ big.classList.remove("show"); });
+
+  // ===== 紙吹雪と花火 =====
+  var cv = document.getElementById("fx"), cx = cv.getContext("2d");
+  var W, H, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function resize(){ W = innerWidth; H = innerHeight; cv.width = W*DPR; cv.height = H*DPR; cx.setTransform(DPR,0,0,DPR,0,0); }
+  resize(); addEventListener("resize", resize);
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var COLORS = ["#ffd54a","#ff5c8a","#ffffff","#d7263d","#7ec8f2","#9be38f","#ffa94d"];
+  var bits = [], sparks = [];
+  function confetti(n){
+    for(var i=0;i<n;i++){
+      bits.push({x:Math.random()*W, y:-20-Math.random()*H*0.6, w:6+Math.random()*6, h:9+Math.random()*8,
+        vy:1.2+Math.random()*2.2, vx:-0.8+Math.random()*1.6, r:Math.random()*6, vr:-0.15+Math.random()*0.3,
+        c:COLORS[(Math.random()*COLORS.length)|0], s:Math.random()*6});
+    }
+  }
+  function firework(x, y){
+    var c1 = COLORS[(Math.random()*COLORS.length)|0], c2 = COLORS[(Math.random()*COLORS.length)|0];
+    var n = 46;
+    for(var i=0;i<n;i++){
+      var a = Math.PI*2*i/n, sp = 2.2+Math.random()*3.2;
+      sparks.push({x:x, y:y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, life:60+Math.random()*30, age:0, c: i%2?c1:c2});
+    }
+  }
+  var t0 = performance.now(), lastAuto = 0;
+  function tick(now){
+    cx.clearRect(0,0,W,H);
+    var t = now - t0;
+    // 最初の10秒は花火をどんどん、そのあとはときどき
+    if(!reduce && t > 2200){
+      var gap = t < 10000 ? 650 : 4200;
+      if(now - lastAuto > gap){ lastAuto = now; firework(W*(0.15+Math.random()*0.7), H*(0.1+Math.random()*0.35)); }
+    }
+    for(var i=bits.length-1;i>=0;i--){
+      var b = bits[i]; b.y += b.vy; b.x += b.vx + Math.sin((b.y+b.s*40)/40)*0.6; b.r += b.vr;
+      if(b.y > H+20){ bits.splice(i,1); continue; }
+      cx.save(); cx.translate(b.x,b.y); cx.rotate(b.r); cx.scale(1, Math.cos(b.r*1.7));
+      cx.fillStyle = b.c; cx.fillRect(-b.w/2,-b.h/2,b.w,b.h); cx.restore();
+    }
+    for(var j=sparks.length-1;j>=0;j--){
+      var p = sparks[j]; p.age++; p.x += p.vx; p.y += p.vy; p.vx *= 0.97; p.vy = p.vy*0.97 + 0.05;
+      if(p.age > p.life){ sparks.splice(j,1); continue; }
+      cx.globalAlpha = 1 - p.age/p.life; cx.fillStyle = p.c;
+      cx.beginPath(); cx.arc(p.x,p.y,2.4,0,Math.PI*2); cx.fill();
+    }
+    cx.globalAlpha = 1;
+    // ずっと少しずつ紙吹雪
+    if(!reduce && bits.length < 40 && Math.random() < 0.08) confetti(1);
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  // 画面をタップしたところにも花火
+  document.addEventListener("pointerdown", function(e){
+    if(e.target.closest("button,a,#player,#kuji,#big")) return;
+    firework(e.clientX, e.clientY);
+  });
+
+  // 初日の出スタート
+  setTimeout(function(){ document.body.classList.add("risen"); }, 300);
+  setTimeout(function(){ confetti(reduce ? 30 : 160); }, 2000);
+
+  // ===== あそんだ！の印 =====
+  function refresh(){
+    var p = !!(data.played && data.played.puzzle), d = !!(data.played && data.played.dash);
+    document.getElementById("btn-puzzle").classList.toggle("played", p);
+    document.getElementById("btn-dash").classList.toggle("played", d);
+    document.getElementById("mark-puzzle").classList.toggle("on", p);
+    document.getElementById("mark-dash").classList.toggle("on", d);
+    document.getElementById("mark-puzzle").textContent = p ? "済" : "パズル";
+    document.getElementById("mark-dash").textContent = d ? "済" : "ダッシュ";
+    var bonus = document.getElementById("bonus");
+    if(p && d){
+      bonus.classList.add("ready");
+      document.getElementById("bonus-text").textContent = data.kuji
+        ? "もういちど、おみくじを引けますよ。"
+        : "2つとも遊んでくれてありがとう！お年玉袋をあけてね。";
+    } else {
+      bonus.classList.remove("ready");
+      var left = p ? "あとは「もこもこ羊ダッシュ」で" : d ? "あとは「ひつじの牧場パズル」で" : "";
+      document.getElementById("bonus-text").textContent = left
+        ? left + "おみくじが引けるよ。"
+        : "2つのゲームを遊ぶと、ひつじのおみくじが引けるよ。";
+    }
+  }
+  function markPlayed(key){
+    data.played = data.played || {};
+    if(data.played[key]) return;
+    data.played[key] = true; save(data);
+  }
+
+  // ===== ゲームを開く・もどる =====
+  var player = document.getElementById("player"), frame = document.getElementById("frame");
+  var current = null, timer = null, openedAt = 0;
+  function openGame(key){
+    var g = GAMES[key]; current = key; openedAt = Date.now();
+    document.getElementById("ptitle").textContent = g.title;
+    document.getElementById("popen").href = g.url;
+    frame.src = g.url;
+    player.classList.add("show");
+    document.body.style.overflow = "hidden";
+    try{ history.pushState({game:key}, ""); }catch(e){}
+    clearTimeout(timer);
+    timer = setTimeout(function(){ markPlayed(key); }, 8000); // 8秒遊んだら「あそんだ！」
+  }
+  function closeGame(){
+    if(!current) return;
+    clearTimeout(timer);
+    if(Date.now() - openedAt > 8000) markPlayed(current);
+    var wasBoth = data.played && data.played.puzzle && data.played.dash;
+    player.classList.remove("show");
+    frame.src = "about:blank";
+    document.body.style.overflow = "";
+    current = null;
+    refresh();
+    if(wasBoth && !data.kuji){
+      confetti(120); firework(W/2, H*0.3);
+      setTimeout(function(){ document.getElementById("bonus").scrollIntoView({behavior:"smooth", block:"center"}); }, 200);
+    }
+  }
+  document.getElementById("btn-puzzle").addEventListener("click", function(){ openGame("puzzle"); });
+  document.getElementById("btn-dash").addEventListener("click", function(){ openGame("dash"); });
+  document.getElementById("back").addEventListener("click", function(){
+    if(history.state && history.state.game){ history.back(); } else { closeGame(); }
+  });
+  addEventListener("popstate", function(){ if(current) closeGame(); });
+  // 「べつの画面で開く」を使ったときも、遊んだことにする
+  document.getElementById("popen").addEventListener("click", function(){ if(current) markPlayed(current); });
+
+  // ===== ひつじのおみくじ =====
+  var KUJI = [
+    {rank:"大吉", w:28, msg:"もこもこ大吉！ 笑顔がどんどんふえる一年です。",
+     fortune:"やりたかったことが、ぐんと前に進みます", items:["金の鈴","紅白のおもち","あたらしいノート"], colors:["金色","さくら色"],
+     words:["思いきって、はじめてみよう","だいじな人に、ありがとうを伝えよう"]},
+    {rank:"中吉", w:20, msg:"ふんわり中吉。うれしい出会いがありそう。",
+     fortune:"なかよしの輪が広がり、楽しい予定がふえます", items:["みかん","てがみ","おきにいりのマグカップ"], colors:["オレンジ","空色"],
+     words:["笑顔で話しかけると、いいことあるよ","ゆっくり深呼吸してね"]},
+    {rank:"小吉", w:15, msg:"小吉は、小さな幸せがたくさん集まる印。",
+     fortune:"毎日の中に、ちいさなラッキーが見つかります", items:["お気に入りの本","あたたかい手ぶくろ","花のしおり"], colors:["若草色","クリーム色"],
+     words:["きょうのいいことを、ひとつ数えてみよう","おいしいものを、ゆっくり味わおう"]},
+    {rank:"吉", w:15, msg:"すくすく吉。こつこつが実を結びます。",
+     fortune:"つづけてきたことが、だんだん形になります", items:["えんぴつ","カレンダー","はちうえ"], colors:["みどり","白"],
+     words:["あせらず、自分のペースでね","つづけることが、いちばんの力"]},
+    {rank:"末吉", w:10, msg:"末吉は、あとからどんどんよくなる運勢。",
+     fortune:"春から夏にかけて、運気がぐんぐん上がります", items:["新しいくつ","おまもり","すいとう"], colors:["むらさき","金色"],
+     words:["今年の後半が、とっても楽しみ","ゆっくり進むひつじも、ちゃんと着くよ"]},
+    {rank:"羊吉", w:12, msg:"めったに出ない「ひつじ吉」！ ひつじが一年、あなたを守ってくれます。",
+     fortune:"まわりの人にたすけられ、あたたかい一年になります", items:["ひつじのぬいぐるみ","毛糸のマフラー","金のひつじ"], colors:["ふわふわの白","にじ色"],
+     words:["メェ〜！ あなたのこと、ずっと応援してるよ","ことしの主役は、あなたです"]}
+  ];
+  function pick(arr){ return arr[(Math.random()*arr.length)|0]; }
+  function draw(){
+    var total = KUJI.reduce(function(s,k){ return s + k.w; }, 0), r = Math.random()*total, k = KUJI[0];
+    for(var i=0;i<KUJI.length;i++){ r -= KUJI[i].w; if(r < 0){ k = KUJI[i]; break; } }
+    return { rank:k.rank, msg:k.msg, fortune:k.fortune, item:pick(k.items), color:pick(k.colors), word:pick(k.words) };
+  }
+  function showKuji(res){
+    var rk = document.getElementById("krank");
+    rk.textContent = res.rank;
+    rk.style.animation = "none"; void rk.offsetWidth; rk.style.animation = "";
+    document.getElementById("kmsg").textContent = res.msg;
+    document.getElementById("kfortune").textContent = res.fortune;
+    document.getElementById("kitem").textContent = res.item;
+    document.getElementById("kcolor").textContent = res.color;
+    document.getElementById("kword").textContent = res.word;
+    document.getElementById("kuji").classList.add("show");
+    confetti(140);
+    for(var i=0;i<4;i++){ (function(i){ setTimeout(function(){ firework(W*(0.2+0.2*i), H*(0.18+Math.random()*0.15)); }, i*220); })(i); }
+  }
+  document.getElementById("pochi").addEventListener("click", function(){
+    var res = draw(); data.kuji = res; save(data); showKuji(res); refresh();
+  });
+  document.getElementById("kagain").addEventListener("click", function(){
+    var res = draw(); data.kuji = res; save(data); showKuji(res);
+  });
+  document.getElementById("kclose").addEventListener("click", function(){
+    document.getElementById("kuji").classList.remove("show");
+  });
+
+  // 前に開いたときの記録を表示
+  refresh();
+  // スマホで「戻る」で帰ってきたときも記録を表示しなおす
+  addEventListener("pageshow", function(){ data = load(); refresh(); });
+})();
+</script>
+</body>
+</html>
