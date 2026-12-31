@@ -25,6 +25,10 @@
     --gold:#ffd54a; --gold2:#f2a900; --red:#d7263d; --ink:#3a2a1a; --cream:#fffaf0;
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  /* 日本語を言葉の途中で折り返さない（対応していないブラウザでは句読点や空白で折り返す） */
+  body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict;text-wrap:pretty}
+  @supports (word-break:auto-phrase){body{word-break:auto-phrase}}
+  .bonus p,.kmsg,.klist,.gtxt small{text-wrap:balance}
   html,body{min-height:100%}
   body{
     font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Meiryo",sans-serif;
