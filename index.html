@@ -75,6 +75,7 @@
     box-shadow:0 14px 40px rgba(0,0,0,.35);position:relative;overflow:hidden;
     opacity:0;transform:translateY(24px) scale(.97);transition:all 1.1s cubic-bezier(.2,.8,.2,1) 2.2s}
   body.risen .card{opacity:1;transform:none}
+  .card.done,.kbox.done,.kbox.done .rank{transition:none;transform:none;animation:none}
   .card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
     background:
       radial-gradient(circle at 0 0,#ffe0e6 0 60px,transparent 61px),
@@ -85,12 +86,13 @@
     box-shadow:0 6px 18px rgba(120,60,20,.28);border:3px solid #fff;
     opacity:0;transform:scale(1.08);filter:blur(6px) brightness(1.4);
     transition:opacity 1.2s ease 2.4s,transform 1.6s cubic-bezier(.2,.8,.2,1) 2.4s,filter 1.6s ease 2.4s}
+  .tobira.done{transition:none;filter:none;transform:none}
   body.risen .tobira{opacity:1;transform:none;filter:none}
   .tobira img{display:block;width:100%;height:auto;aspect-ratio:16/9}
   .tobira::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;
-    background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 100%);
-    transform:skewX(-18deg);animation:shine 5s ease-in-out 4.2s infinite}
-  @keyframes shine{0%{left:-60%}35%,100%{left:130%}}
+    background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.3) 50%,rgba(255,255,255,0) 100%);
+    transform:skewX(-18deg);animation:shine 9s ease-in-out 4.2s infinite}
+  @keyframes shine{0%{left:-60%}20%,100%{left:130%}}
   .zoom{position:absolute;right:8px;bottom:8px;font:inherit;font-size:12px;font-weight:800;border:none;
     border-radius:99px;padding:5px 10px;background:rgba(255,255,255,.88);color:#8a2a12;cursor:pointer}
   #big{position:fixed;inset:0;z-index:25;display:none;place-items:center;background:rgba(10,10,30,.85);padding:10px}
@@ -146,9 +148,9 @@
   @keyframes zoomin{from{transform:scale(.4);opacity:0}}
   .klabel{font-size:14px;font-weight:800;color:#a3471a}
   .rank{font-family:"Kaisei Decol",serif;font-size:72px;line-height:1.1;margin:6px 0;color:var(--gold);
-    -webkit-text-stroke:3px #8a2a12;paint-order:stroke fill;text-shadow:0 4px 0 #8a2a12;
+    text-shadow:2px 0 0 #8a2a12,-2px 0 0 #8a2a12,0 2px 0 #8a2a12,0 -2px 0 #8a2a12,2px 2px 0 #8a2a12,-2px 2px 0 #8a2a12,2px -2px 0 #8a2a12,-2px -2px 0 #8a2a12,0 5px 0 #8a2a12;
     animation:burst 1s ease-out}
-  @keyframes burst{0%{transform:scale(.2);filter:brightness(3)}60%{transform:scale(1.25);filter:brightness(1.8)}
+  @keyframes burst{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.25);opacity:1}
     100%{transform:scale(1)}}
   .kmsg{font-size:16px;font-weight:800;line-height:1.6;color:#5a2d0c}
   .klist{list-style:none;margin:12px 0 4px;text-align:left;font-size:14px;line-height:1.7;
@@ -170,6 +172,11 @@
   .pbar a{color:#ffe7a0;font-size:12px;white-space:nowrap}
   #frame{flex:1 1 auto;width:100%;border:0;background:#000}
 
+  @media (min-width:860px){
+    main{max-width:780px}
+    .games{grid-template-columns:1fr 1fr}
+    .msg{font-size:17px}
+  }
   footer{position:relative;text-align:center;color:#fff;font-size:12px;margin-top:16px;opacity:.85;
     text-shadow:0 1px 2px rgba(0,0,0,.5)}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -216,7 +223,7 @@
     <p class="to" id="to"></p>
     <h1 class="sr">あけましておめでとう 2027 ひつじ年</h1>
     <div class="tobira">
-      <img src="tobira.jpg" width="1600" height="900"
+      <img src="tobira.jpg" srcset="tobira-900.jpg 900w, tobira.jpg 1600w" sizes="(min-width:860px) 740px, 94vw" width="1600" height="900"
            alt="初日の出と花火と梅の花の中で、もこもこの羊2匹が跳ねる年賀状の絵。あけましておめでとう、2027 ひつじ年、羊のゲームを2つお届けします、と書いてあります">
       <button class="zoom" id="zoom" type="button">🔍 大きく見る</button>
     </div>
@@ -283,7 +290,7 @@
 </main>
 
 <div id="big" role="dialog" aria-modal="true" aria-label="年賀状の絵">
-  <img src="tobira.jpg" alt="">
+  <img src="tobira.jpg" alt="" style="image-rendering:auto">
 </div>
 
 <!-- おみくじ -->
@@ -419,6 +426,11 @@
   // 初日の出スタート
   setTimeout(function(){ document.body.classList.add("risen"); }, 300);
   setTimeout(function(){ confetti(reduce ? 30 : 160); }, 2000);
+  // 入場の動きが終わったら、動きの設定を外して文字をくっきり表示する
+  setTimeout(function(){
+    document.querySelector(".card").classList.add("done");
+    document.querySelector(".tobira").classList.add("done");
+  }, 5000);
 
   // ===== あそんだ！の印 =====
   function refresh(){
@@ -523,7 +535,10 @@
     document.getElementById("kitem").textContent = res.item;
     document.getElementById("kcolor").textContent = res.color;
     document.getElementById("kword").textContent = res.word;
+    var kb = document.querySelector(".kbox"); kb.classList.remove("done");
+    kb.style.animation = "none"; void kb.offsetWidth; kb.style.animation = "";
     document.getElementById("kuji").classList.add("show");
+    setTimeout(function(){ kb.classList.add("done"); }, 1100);
     confetti(140);
     for(var i=0;i<4;i++){ (function(i){ setTimeout(function(){ firework(W*(0.2+0.2*i), H*(0.18+Math.random()*0.15)); }, i*220); })(i); }
   }
